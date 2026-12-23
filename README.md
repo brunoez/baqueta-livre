@@ -66,4 +66,4 @@ Não há dependências nem etapa de build. A única chamada externa é às fonte
 
 ## Licença
 
-Defina aqui a licença que preferir (por exemplo, MIT) antes de divulgar o repositório.
+Distribuído sob a licença BSD 2-Clause. Veja o arquivo [LICENSE](LICENSE).
