@@ -147,7 +147,8 @@ input[type=number]{width:78px;min-height:44px;border:1px solid var(--line);backg
 .kitbox{position:relative;max-width:440px;margin:0 auto 12px}
 .kit{display:block;width:100%;height:auto}
 .kit-play{position:absolute;right:0;bottom:0;min-width:92px}
-.pc{color:var(--rc,var(--mute))}
+.kitbox.est .kit-play{position:static;display:block;margin:0 auto}
+.pc{color:var(--rc,var(--accent))}
 .pc .sk{fill:none;stroke:currentColor;stroke-width:3}
 .pc .fl{fill:currentColor;opacity:0}
 .pc.k-BU .fl{fill:#fff}
@@ -336,10 +337,24 @@ function grooveHits(g,s){
 var KIT=[['BU','Bumbo',203,109,0,136],['SU','Surdo',318,184,48,160],['CX','Caixa',124,204,42,184],['T1','Tom 1',166,72,34,56],['T2','Tom 2',240,72,34,56],
   ['HH','Chimbal',58,142,36,125],['CR','Ataque',84,56,50,32],['RD','Condução',328,66,54,42]];
 // Ângulo da baqueta por mão e peça, em graus (0 = cabo para baixo). A direita entra no chimbal pela lateral para não cruzar com a esquerda na caixa.
-var STICK_LEN=78, STICK_A={R:{HH:-86,CR:-21,RD:-21,CX:-32},L:{CX:42,HH:15,RD:39,CR:30}};
+var STICK_LEN=78, STICK_A={R:{HH:-86,CR:-21,RD:-21,CX:-32,T1:-10,T2:-20,SU:-30},L:{CX:42,HH:15,RD:39,CR:30,T1:20,T2:10,SU:35}};
 function stickPos(k,limb){
   var p=KIT.filter(function(e){return e[0]===k})[0], d=limb==='R'?1:-1;
   return {x:p[2]+10*d,y:p[3],a:STICK_A[limb][k]};
+}
+// O mesmo para um exercício do Estúdio, que tem uma só marca de mão por passo. limb '' = acende sem baqueta.
+function studioHits(e,s){
+  var ks=KIT.filter(function(p){return p[0]!=='BU'&&e.cells[p[0]][s]}).sort(function(a,b){return a[2]-b[2]}).map(function(p){return p[0]});
+  var limb={}, hand=ks.filter(function(k){return k!=='HH'});
+  if(hand.length<ks.length){ if(hand.length>1||hand[0]==='RD') limb.HH='F'; else hand=ks; }
+  if(hand.length===1) limb[hand[0]]=e.hands[s];
+  else if(hand.length){
+    var left=hand.indexOf('CX')<0?hand[0]:'CX', rest=hand.filter(function(k){return k!==left});
+    limb[left]='L'; limb[rest[rest.length-1]]='R';
+  }
+  var out=ks.map(function(k){return {k:k,limb:limb[k]||'',ghost:false,open:false}});
+  if(e.cells.BU[s]) out.push({k:'BU',limb:'K',ghost:false,open:false});
+  return out;
 }
 function mirror(s){return s.replace(/[rlRL]/g,function(c){return {r:'l',l:'r',R:'L',L:'R'}[c]})}
 function parseTok(t){
@@ -807,12 +822,12 @@ function drawKick(){
     '<rect x="147" y="40" width="112" height="9" rx="3" fill="url(#k-chrome)" stroke="#59626a" stroke-width=".6"/><rect x="147" y="158" width="112" height="11" rx="3" fill="url(#k-chrome)" stroke="#59626a" stroke-width=".6"/></g>'+
     '<g class="pedal"><path d="M203 166V186" stroke="#8d969e" stroke-width="4"/><circle cx="203" cy="172" r="6" fill="#f1ece0" stroke="#6b6455"/><rect x="190" y="184" width="26" height="52" rx="5" fill="#2b3035" stroke="#8d969e" stroke-width="1.5"/></g>';
 }
-function Kit(used){
+function Kit(){
   var at={}, still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var s=KIT_DEFS+KIT.map(function(p){
     at[p[0]]=p; var k=p[0],x=p[2],y=p[3],r=p[4],bu=k==='BU',cym=k==='HH'||k==='CR'||k==='RD';
     var shape=function(cl){ return bu?'<rect class="'+cl+'" x="149" y="42" width="108" height="126" rx="6"/>':kitCirc(x,y,r,'class="'+cl+'"'); };
-    return '<g class="pc k-'+k+(used.indexOf(k)<0?' off':'')+'" data-k="'+k+'">'+(bu?drawKick():cym?drawCymbal(x,y,r):drawDrum(x,y,r))+shape('fl')+shape('sk')+
+    return '<g class="pc k-'+k+'" data-k="'+k+'">'+(bu?drawKick():cym?drawCymbal(x,y,r):drawDrum(x,y,r))+shape('fl')+shape('sk')+
       '<text x="'+x+'" y="'+p[5]+'">'+p[1]+'</text>'+(bu?'<text class="ft" x="203" y="214">PÉ</text>':k==='HH'?'<text class="ft" x="'+x+'" y="'+(y+24)+'">PÉ</text>':'')+'</g>';
   }).join('');
   // A ponta da baqueta é a origem do grupo; girar o grupo gira o cabo, e a letra gira ao contrário para ficar de pé.
@@ -820,9 +835,8 @@ function Kit(used){
     s+='<g class="stick '+b[0]+'"><g><path d="M-1.8 4L-3.6 '+STICK_LEN+'H3.6L1.8 4Z"/><ellipse class="tip" rx="4" ry="6"/><circle class="kn" cy="'+STICK_LEN+'" r="12"/>'+
       '<text y="'+(STICK_LEN+5)+'" style="transform-origin:0 '+STICK_LEN+'px">'+b[1]+'</text></g></g>';
   });
-  var names=used.map(function(k){return at[k][1].toLowerCase()}).join(', ');
   var box=document.createElement('div');
-  box.innerHTML='<svg class="kit" viewBox="0 0 390 300" role="img" aria-label="Bateria vista de cima. Este groove usa: '+names+'">'+s+'</svg>';
+  box.innerHTML='<svg class="kit" viewBox="0 0 390 300" role="img">'+s+'</svg>';
   var el=box.firstChild, pcs=[].slice.call(el.querySelectorAll('.pc')), stick={L:$('.stick.l',el),R:$('.stick.r',el)}, lit=[];
   function move(hand,k){
     var p=stickPos(k,hand);
@@ -830,7 +844,11 @@ function Kit(used){
   }
   function clear(){ lit.forEach(function(p){p.classList.remove('on','g','o','f')}); lit=[]; }
   function anim(e,frames,ms){ if(still) return; e.getAnimations().forEach(function(a){ if(!a.transitionProperty) a.cancel(); }); e.animate(frames,ms); }
-  return {el:el,
+  function use(ks){
+    pcs.forEach(function(p){ p.classList.toggle('off',ks.indexOf(p.dataset.k)<0); });
+    el.setAttribute('aria-label','Bateria vista de cima. Peças em uso: '+(ks.map(function(k){return at[k][1].toLowerCase()}).join(', ')||'nenhuma'));
+  }
+  return {el:el,use:use,
     // hits: golpes deste passo; next: golpes do próximo, para a baqueta livre já ir se posicionando
     step:function(hits,next){
       clear(); var busy={};
@@ -843,6 +861,25 @@ function Kit(used){
       next.forEach(function(x){ if(stick[x.limb]&&!busy[x.limb]) move(x.limb,x.k); });
     },
     reset:function(rest){ clear(); move('R',rest.R); move('L',rest.L); }};
+}
+// Bateria + botão de tocar. hitsAt(passo) dá os golpes; steps() o total de passos; toggle toca ou para.
+function KitPlayer(hitsAt,steps,toggle){
+  var kit=Kit(), on=false, btn=h('button',{class:'btn pri kit-play',onclick:toggle},'Tocar');
+  function label(s){ if(btn.textContent!==s) btn.textContent=s; }
+  // Relê o exercício: peças em uso e, parado, cada mão sobre a primeira peça que vai tocar.
+  function refresh(){
+    var used=[], first={R:'CX',L:'CX'}, seen={};
+    for(var s=0;s<steps();s++) hitsAt(s).forEach(function(x){
+      if(used.indexOf(x.k)<0) used.push(x.k);
+      if(first[x.limb]&&!seen[x.limb]){ seen[x.limb]=true; first[x.limb]=x.k; }
+    });
+    kit.use(used); if(!on) kit.reset(first);
+  }
+  return {el:kit.el,btn:btn,refresh:refresh,
+    start:function(){ on=true; label('Parar'); },
+    count:function(n){ label('Prepare-se '+n); },
+    step:function(s){ label('Parar'); kit.step(hitsAt(s),hitsAt((s+1)%steps())); },
+    stop:function(){ on=false; label('Tocar'); refresh(); }};
 }
 var GROWS=[['CR','Ataque','cr'],['RD','Condução','rd'],['HH','Chimbal','hh'],['CX','Caixa','sd'],['BU','Bumbo','bd']];
 function grvDetail(main,g){
@@ -862,16 +899,10 @@ function grvDetail(main,g){
     }
   });
   function clear(){ if(cur>=0) cols[cur].forEach(function(e){e.classList.remove('cur')}); cur=-1; }
-  var hits=[]; for(var s0=0;s0<n;s0++) hits.push(grooveHits(g,s0));
-  var kit=Kit(GROWS.filter(function(r){return /[^-]/.test(g[r[2]])}).map(function(r){return r[0]}));
-  // Repouso: cada mão sobre a primeira peça que vai tocar.
-  function firstOf(limb){ var f=[].concat.apply([],hits).filter(function(x){return x.limb===limb})[0]; return f?f.k:'CX'; }
-  var rest={R:firstOf('R'),L:firstOf('L')}; kit.reset(rest);
-  var kitPlay=h('button',{class:'btn pri kit-play',onclick:function(){tp.toggle()}},'Tocar');
+  var kp=KitPlayer(function(s){return grooveHits(g,s)},function(){return n},function(){tp.toggle()}); kp.refresh();
   var tp=Transport({bpm:g.div===3?80:90,sounds:['kit'],voices:[['kit','Bateria']],
-    onReset:function(){ clear(); kit.reset(rest); kitPlay.textContent='Tocar'; },
-    onCount:function(c){ kitPlay.textContent='Prepare-se '+c; },
-    makeRun:function(){ kitPlay.textContent='Parar'; return {steps:n,div:g.div,
+    onReset:function(){ clear(); kp.stop(); },onCount:kp.count,
+    makeRun:function(){ kp.start(); return {steps:n,div:g.div,
       trigger:function(s,when){
         if(g.cr[s]==='x') Eng.hit('CR',when,1);
         if(g.rd[s]==='x') Eng.hit('RD',when,.8);
@@ -880,11 +911,11 @@ function grvDetail(main,g){
         if(g.bd[s]==='x') Eng.hit('BU',when,1);
       },
       onStep:function(s){ clear(); cur=s; cols[s].forEach(function(e){e.classList.add('cur')});
-        kit.step(hits[s],hits[(s+1)%n]); if(kitPlay.textContent!=='Parar') kitPlay.textContent='Parar'; }}; }});
+        kp.step(s); }}; }});
   main.append(
     h('div',{class:'crumb'},h('button',{class:'back',onclick:function(){Gs.sel=null;viewGrv(main)}},'← Todos')),
     h('div',{style:'margin-top:16px'},h('div',{class:'label'},g.cat+' · 1 compasso em 4/4'),h('h2',null,g.name)),
-    h('div',{class:'panel'},h('div',{class:'kitbox'},kit.el,kitPlay),h('div',{class:'gridwrap'},grid),
+    h('div',{class:'panel'},h('div',{class:'kitbox'},kp.el,kp.btn),h('div',{class:'gridwrap'},grid),
       h('div',{class:'legend'},h('span',null,'Baquetas: D direita, E esquerda. As mãos são uma sugestão para destros'),h('span',null,'Preenchido: toca'),h('span',null,'Ponto: nota fantasma (bem baixa)'),h('span',null,'Anel: chimbal aberto'),h('span',null,'Cada linha tem sua cor: ataque, condução, chimbal, caixa e bumbo'))),
     h('div',{class:'panel'},tp.el),
     h('div',{class:'row',style:'margin-top:16px'},
@@ -970,6 +1001,7 @@ function viewEst(main){
   function toggle(k,i){
     E.cells[k][i]=E.cells[k][i]?0:1;
     if(E.cells[k][i]&&k!=='BU'&&!E.hands[i]){ E.hands[i]=autoHand(i); paintHand(i); } else paintCell(k,i);
+    kp.refresh();
   }
   function build(){
     gridBox.textContent=''; cols=[]; handEls=[]; cellEls={}; cur=-1;
@@ -981,7 +1013,7 @@ function viewEst(main){
     }
     grid.append(h('div',{class:'lab'},'D/E'));
     for(var a=0;a<n;a++){ (function(a){
-      var b=h('button',{class:'cell hand',onclick:function(){ E.hands[a]=E.hands[a]===''?'R':E.hands[a]==='R'?'L':''; paintHand(a); }});
+      var b=h('button',{class:'cell hand',onclick:function(){ E.hands[a]=E.hands[a]===''?'R':E.hands[a]==='R'?'L':''; paintHand(a); kp.refresh(); }});
       handEls[a]=b; (cols[a]=cols[a]||[]).push(b); grid.append(b);
     })(a); }
     ROWS.forEach(function(r){
@@ -994,16 +1026,18 @@ function viewEst(main){
     gridBox.append(grid);
     for(var p=0;p<n;p++){ paintHand(p); }
     ROWS.forEach(function(r){ for(var q2=0;q2<n;q2++) paintCell(r[0],q2); });
+    kp.refresh();
   }
   function clearCur(){ if(cur>=0&&cols[cur]) cols[cur].forEach(function(e){e.classList.remove('cur')}); cur=-1; }
 
-  var tp=Transport({bpm:E.bpm,sounds:['kit'],voices:[['kit','Bateria']],onBpm:function(v){E.bpm=v},onReset:clearCur,
-    makeRun:function(){ return {steps:E.cells.CR.length,div:E.div,
+  var kp=KitPlayer(function(s){return studioHits(E,s)},function(){return E.cells.CR.length},function(){tp.toggle()});
+  var tp=Transport({bpm:E.bpm,sounds:['kit'],voices:[['kit','Bateria']],onBpm:function(v){E.bpm=v},onReset:function(){ clearCur(); kp.stop(); },onCount:kp.count,
+    makeRun:function(){ kp.start(); return {steps:E.cells.CR.length,div:E.div,
       trigger:function(s,when){
         ROWS.forEach(function(r){ if(E.cells[r[0]][s]) Eng.hit(r[0],when,E.hands[s]==='L'&&r[0]!=='BU'?.8:1); });
       },
       onStep:function(s){
-        clearCur(); cur=s; cols[s].forEach(function(e){e.classList.add('cur')});
+        clearCur(); cur=s; cols[s].forEach(function(e){e.classList.add('cur')}); kp.step(s);
         var el=cols[s][0],bx=gridBox;
         if(el.offsetLeft<bx.scrollLeft+70||el.offsetLeft>bx.scrollLeft+bx.clientWidth-50) bx.scrollLeft=Math.max(0,el.offsetLeft-90);
       }}; }});
@@ -1093,8 +1127,8 @@ function viewEst(main){
     h('div',{class:'panel'},
       h('div',{class:'field'},h('div',{class:'label'},'Subdivisão'),divSeg),
       h('div',{class:'field',style:'margin-top:12px'},h('div',{class:'label'},'Compassos em 4/4'),barSeg),
-      h('div',{style:'margin-top:14px'},gridBox),
-      h('div',{class:'legend'},h('span',null,'Toque numa célula para ligar a peça.'),h('span',null,'Toque na linha D/E para alternar direita, esquerda ou vazio.')),
+      h('div',{class:'kitbox est',style:'margin-top:14px'},kp.el,kp.btn),gridBox,
+      h('div',{class:'legend'},h('span',null,'Toque numa célula para ligar a peça.'),h('span',null,'Toque na linha D/E para alternar direita, esquerda ou vazio.'),h('span',null,'Com duas peças juntas, a bateria usa as duas mãos.')),
       h('div',{class:'row',style:'margin-top:12px'},
         h('button',{class:'btn sm',onclick:function(){ Eng.stop(); var nm=E.name,bp=E.bpm; E=blank(E.div,E.bars); E.name=nm; E.bpm=bp; Es.curId=Es.curId; build(); say('Grade limpa.'); }},'Limpar grade'))),
     h('div',{class:'panel'},tp.el),

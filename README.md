@@ -20,6 +20,7 @@ Pad de estudo gratuito para bateristas. Roda inteiro no navegador, sem login, se
 
 **Estúdio de viradas**
 - Grade por peça (ataque, condução, tons, surdo, caixa, chimbal e bumbo) com linha de mão D/E.
+- Bateria animada que mostra a virada sendo tocada e acompanha a edição.
 - Subdivisão em colcheias, tercinas, semicolcheias ou sextinas, de 1 a 4 compassos.
 - Salvar, atualizar, abrir e excluir exercícios.
 - Compartilhar um exercício por código de texto (começa com `BL1:`) e importar o de outra pessoa.
