@@ -15,7 +15,7 @@
   --bg:#eceff2; --surface:#ffffff; --surface2:#e2e7eb; --line:#cbd3da;
   --fg:#14181c; --mute:#56626e; --accent:#a35f0f; --accent-ink:#ffffff;
   --R:#0b8276; --L:#bf2f4d; --on-hand:#ffffff;
-  --c-cr:#7c3aed; --c-rd:#1d6fd1; --c-hh:#16864a; --c-cx:#d4600c; --c-bu:#c42b2b;
+  --c-cr:#7c3aed; --c-rd:#1d6fd1; --c-hh:#16864a; --c-cx:#d4600c; --c-bu:#475569;
   --disp:'Big Shoulders Display','Roboto Condensed','Arial Narrow',sans-serif;
   --body:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -25,14 +25,14 @@
     --bg:#0f1316; --surface:#171c20; --surface2:#222a30; --line:#2f3a42;
     --fg:#e8edf1; --mute:#93a0ab; --accent:#f0b14c; --accent-ink:#1b1204;
     --R:#43cdbd; --L:#ff7d94; --on-hand:#0a1513; color-scheme:dark;
-    --c-cr:#a98bfb; --c-rd:#5aa9ff; --c-hh:#4cd17f; --c-cx:#ff9a47; --c-bu:#ff6b6b;
+    --c-cr:#c77dff; --c-rd:#5aa9ff; --c-hh:#4cd17f; --c-cx:#ff9a47; --c-bu:#cbd5e1;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f1316; --surface:#171c20; --surface2:#222a30; --line:#2f3a42;
   --fg:#e8edf1; --mute:#93a0ab; --accent:#f0b14c; --accent-ink:#1b1204;
   --R:#43cdbd; --L:#ff7d94; --on-hand:#0a1513; color-scheme:dark;
-    --c-cr:#a98bfb; --c-rd:#5aa9ff; --c-hh:#4cd17f; --c-cx:#ff9a47; --c-bu:#ff6b6b;
+    --c-cr:#c77dff; --c-rd:#5aa9ff; --c-hh:#4cd17f; --c-cx:#ff9a47; --c-bu:#cbd5e1;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -143,6 +143,27 @@ input[type=number]{width:78px;min-height:44px;border:1px solid var(--line);backg
 .sgrid .lab.k::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:var(--rc)}
 .cell.g::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--rc,var(--fg))}
 .cell.o::after{content:"";width:14px;height:14px;border-radius:50%;border:3px solid var(--on-hand)}
+/* bateria vista de cima */
+.kitbox{position:relative;max-width:440px;margin:0 auto 12px}
+.kit{display:block;width:100%;height:auto}
+.kit-play{position:absolute;right:0;bottom:0;min-width:92px}
+.pc{color:var(--rc,var(--mute))}
+.pc .sk{fill:none;stroke:currentColor;stroke-width:3}
+.pc .fl{fill:currentColor;opacity:0}
+.pc.k-BU .fl{fill:#fff}
+.pc text{fill:#1d1a16;font:700 11px var(--body);text-anchor:middle}
+.pc.k-BU text,.pc.off text{fill:#fff;stroke:#2a1a14;stroke-width:3;paint-order:stroke}
+.pc .ft,.pc.k-BU .ft{stroke:none}
+.pc .ft{font:700 11px var(--mono);opacity:0}
+.pc.off{filter:grayscale(1) brightness(.75)} .pc.off .sk{stroke:none}
+.pc.on .fl{opacity:.6} .pc.on.g .fl{opacity:.28} .pc.on .sk{stroke-width:7} .pc.on.g .sk{stroke-width:4}
+.pc.on.o .sk{stroke-dasharray:8 5}
+.pc.on.f .ft{opacity:1}
+.stick,.stick text{transition:transform .07s linear}
+.stick path{fill:var(--c);stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.stick .tip{fill:#f3dcae;stroke:#6b4a1c;stroke-width:1.2}
+.stick .kn{fill:var(--c);stroke:#fff;stroke-width:2} .stick text{fill:var(--on-hand);font:700 14px var(--mono);text-anchor:middle}
+.stick.r{--c:var(--R)} .stick.l{--c:var(--L)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:13px;margin-top:6px}
 
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -165,7 +186,7 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-current="page"]{color:var(--accent-ink);background:var(--accent)}
 @media (max-width:420px){.bpm-num{font-size:64px}.play{width:68px;height:68px}}
-@media (prefers-reduced-motion:reduce){.tk{transition:none}}
+@media (prefers-reduced-motion:reduce){.tk,.stick,.stick text{transition:none}}
 </style>
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}</style>
 </head>
@@ -300,6 +321,26 @@ const GRV_SRC = [
  G('Outros','Train beat (country)','----------------','x-xxx-xxx-xxx-xx','x---x---x---x---'),
  G('Outros','Motown','x-x-x-x-x-x-x-x-','x---x---x---x---','x--x--x-x-----x-')
 ];
+// Quem toca cada nota de um passo (a partir de 0), para destro. limb: R/L = mãos, K = pé do bumbo, F = pé do chimbal.
+function grooveHits(g,s){
+  var on=function(k){return g[k][s]!=='-'}, out=[];
+  function add(k,limb,c){ out.push({k:k,limb:limb,ghost:c==='g',open:c==='o'}); }
+  if(on('cr')) add('CR','R');
+  if(on('rd')) add('RD',on('cr')?'L':'R');
+  if(on('hh')) add('HH',on('rd')||(on('cr')&&on('sd'))?'F':on('cr')?'L':'R',g.hh[s]);
+  if(on('sd')) add('CX',/^-*$/.test(g.hh+g.rd+g.cr)&&s%2===0?'R':'L',g.sd[s]);
+  if(on('bd')) add('BU','K');
+  return out;
+}
+// Bateria vista de cima, na visão de quem toca: [peça, nome, x, y, raio, y do nome], na ordem em que é desenhada.
+var KIT=[['BU','Bumbo',203,109,0,136],['SU','Surdo',318,184,48,160],['CX','Caixa',124,204,42,184],['T1','Tom 1',166,72,34,56],['T2','Tom 2',240,72,34,56],
+  ['HH','Chimbal',58,142,36,125],['CR','Ataque',84,56,50,32],['RD','Condução',328,66,54,42]];
+// Ângulo da baqueta por mão e peça, em graus (0 = cabo para baixo). A direita entra no chimbal pela lateral para não cruzar com a esquerda na caixa.
+var STICK_LEN=78, STICK_A={R:{HH:-86,CR:-21,RD:-21,CX:-32},L:{CX:42,HH:15,RD:39,CR:30}};
+function stickPos(k,limb){
+  var p=KIT.filter(function(e){return e[0]===k})[0], d=limb==='R'?1:-1;
+  return {x:p[2]+10*d,y:p[3],a:STICK_A[limb][k]};
+}
 function mirror(s){return s.replace(/[rlRL]/g,function(c){return {r:'l',l:'r',R:'L',L:'R'}[c]})}
 function parseTok(t){
   var m=/^(?:\(([rlRL]+)\))?([rlRL-])(~)?$/.exec(t);
@@ -498,7 +539,7 @@ function Transport(o){
     started=false; lastT=performance.now(); orgMsg.textContent='';
     if(mode==='tm'&&clk>=tMin*60000) zero();
     Eng.start({steps:run.steps,div:run.div,trigger:run.trigger,onStep:function(s){ started=true; if(run.onStep) run.onStep(s); },getBpm:function(){return bpm},countIn:countIn,
-      onCount:function(n){ cnt.innerHTML=''; cnt.append('Prepare-se ',h('em',null,String(n))); },
+      onCount:function(n){ if(o.onCount) o.onCount(n); cnt.innerHTML=''; cnt.append('Prepare-se ',h('em',null,String(n))); },
       onStop:reset});
     playing=true; playBtn.innerHTML=ico.stop; playBtn.setAttribute('aria-label','Parar');
     if(!countIn) cnt.textContent='';
@@ -742,6 +783,67 @@ function grvList(main){
     main.append(h('div',{class:'label grp'},c),list);
   });
 }
+var KIT_DEFS='<defs>'+
+  '<radialGradient id="k-head" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffdf7"/><stop offset=".7" stop-color="#efe9dc"/><stop offset="1" stop-color="#cfc6b4"/></radialGradient>'+
+  '<linearGradient id="k-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafbfc"/><stop offset=".3" stop-color="#8d969e"/><stop offset=".5" stop-color="#eef1f3"/><stop offset=".75" stop-color="#717a82"/><stop offset="1" stop-color="#d5dade"/></linearGradient>'+
+  '<radialGradient id="k-gold" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".45" stop-color="#d9ac4b"/><stop offset=".8" stop-color="#b98527"/><stop offset="1" stop-color="#8a5d15"/></radialGradient>'+
+  '<linearGradient id="k-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f130b"/><stop offset=".28" stop-color="#a63e22"/><stop offset=".45" stop-color="#cf6a40"/><stop offset=".65" stop-color="#96351c"/><stop offset="1" stop-color="#37100a"/></linearGradient></defs>';
+function kitCirc(x,y,r,attrs){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>'; }
+function drawCymbal(x,y,r){
+  var s=kitCirc(x+3,y+5,r,'fill="#000" opacity=".22"')+kitCirc(x,y,r,'fill="url(#k-gold)"');
+  for(var q=.36;q<.98;q+=.09) s+=kitCirc(x,y,r*q,'fill="none" stroke="#7a5210" stroke-width=".6" opacity=".45"');
+  // reflexos do metal: duas fatias claras opostas
+  [[-70,-40],[110,140]].forEach(function(a){ var p=a.map(function(d){ d=d*Math.PI/180; return (x+r*Math.cos(d)).toFixed(1)+' '+(y+r*Math.sin(d)).toFixed(1); });
+    s+='<path d="M'+x+' '+y+'L'+p[0]+'A'+r+' '+r+' 0 0 1 '+p[1]+'Z" fill="#fff8dc" opacity=".35"/>'; });
+  return '<g class="cym">'+s+kitCirc(x,y,r*.24,'fill="url(#k-gold)" stroke="#8a5d15" stroke-width=".8"')+kitCirc(x,y,3,'fill="#4b5258"')+'</g>';
+}
+function drawDrum(x,y,r){
+  var s=kitCirc(x+3,y+6,r+1,'fill="#000" opacity=".22"');
+  for(var i=0;i<8;i++) s+='<rect x="'+(x-3)+'" y="'+(y-r-3)+'" width="6" height="7" rx="1.5" fill="url(#k-chrome)" stroke="#59626a" stroke-width=".6" transform="rotate('+(i*45+22.5)+' '+x+' '+y+')"/>';
+  return '<g class="drum">'+s+kitCirc(x,y,r,'fill="url(#k-chrome)" stroke="#59626a" stroke-width=".8"')+kitCirc(x,y,r-5,'fill="url(#k-head)" stroke="#8d8674" stroke-width=".8"')+'</g>';
+}
+function drawKick(){
+  return '<g class="shell"><rect x="153" y="46" width="106" height="130" rx="8" fill="#000" opacity=".22"/><rect x="152" y="44" width="102" height="124" rx="5" fill="url(#k-wood)"/>'+
+    '<rect x="147" y="40" width="112" height="9" rx="3" fill="url(#k-chrome)" stroke="#59626a" stroke-width=".6"/><rect x="147" y="158" width="112" height="11" rx="3" fill="url(#k-chrome)" stroke="#59626a" stroke-width=".6"/></g>'+
+    '<g class="pedal"><path d="M203 166V186" stroke="#8d969e" stroke-width="4"/><circle cx="203" cy="172" r="6" fill="#f1ece0" stroke="#6b6455"/><rect x="190" y="184" width="26" height="52" rx="5" fill="#2b3035" stroke="#8d969e" stroke-width="1.5"/></g>';
+}
+function Kit(used){
+  var at={}, still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var s=KIT_DEFS+KIT.map(function(p){
+    at[p[0]]=p; var k=p[0],x=p[2],y=p[3],r=p[4],bu=k==='BU',cym=k==='HH'||k==='CR'||k==='RD';
+    var shape=function(cl){ return bu?'<rect class="'+cl+'" x="149" y="42" width="108" height="126" rx="6"/>':kitCirc(x,y,r,'class="'+cl+'"'); };
+    return '<g class="pc k-'+k+(used.indexOf(k)<0?' off':'')+'" data-k="'+k+'">'+(bu?drawKick():cym?drawCymbal(x,y,r):drawDrum(x,y,r))+shape('fl')+shape('sk')+
+      '<text x="'+x+'" y="'+p[5]+'">'+p[1]+'</text>'+(bu?'<text class="ft" x="203" y="214">PÉ</text>':k==='HH'?'<text class="ft" x="'+x+'" y="'+(y+24)+'">PÉ</text>':'')+'</g>';
+  }).join('');
+  // A ponta da baqueta é a origem do grupo; girar o grupo gira o cabo, e a letra gira ao contrário para ficar de pé.
+  [['l','E'],['r','D']].forEach(function(b){
+    s+='<g class="stick '+b[0]+'"><g><path d="M-1.8 4L-3.6 '+STICK_LEN+'H3.6L1.8 4Z"/><ellipse class="tip" rx="4" ry="6"/><circle class="kn" cy="'+STICK_LEN+'" r="12"/>'+
+      '<text y="'+(STICK_LEN+5)+'" style="transform-origin:0 '+STICK_LEN+'px">'+b[1]+'</text></g></g>';
+  });
+  var names=used.map(function(k){return at[k][1].toLowerCase()}).join(', ');
+  var box=document.createElement('div');
+  box.innerHTML='<svg class="kit" viewBox="0 0 390 300" role="img" aria-label="Bateria vista de cima. Este groove usa: '+names+'">'+s+'</svg>';
+  var el=box.firstChild, pcs=[].slice.call(el.querySelectorAll('.pc')), stick={L:$('.stick.l',el),R:$('.stick.r',el)}, lit=[];
+  function move(hand,k){
+    var p=stickPos(k,hand);
+    stick[hand].style.transform='translate('+p.x+'px,'+p.y+'px) rotate('+p.a+'deg)'; $('text',stick[hand]).style.transform='rotate('+(-p.a)+'deg)';
+  }
+  function clear(){ lit.forEach(function(p){p.classList.remove('on','g','o','f')}); lit=[]; }
+  function anim(e,frames,ms){ if(still) return; e.getAnimations().forEach(function(a){ if(!a.transitionProperty) a.cancel(); }); e.animate(frames,ms); }
+  return {el:el,
+    // hits: golpes deste passo; next: golpes do próximo, para a baqueta livre já ir se posicionando
+    step:function(hits,next){
+      clear(); var busy={};
+      hits.forEach(function(x){
+        var p=pcs.filter(function(e){return e.dataset.k===x.k})[0];
+        p.classList.add('on'); if(x.ghost) p.classList.add('g'); if(x.open) p.classList.add('o'); if(x.limb==='F'||x.limb==='K') p.classList.add('f');
+        lit.push(p); anim($('.fl',p),[{opacity:x.ghost?.4:1},{opacity:x.ghost?.22:.55}],160);
+        if(stick[x.limb]){ busy[x.limb]=true; move(x.limb,x.k); anim(stick[x.limb].firstChild,[{transform:'scale(.86)'},{transform:'translate(0,-9px)',offset:.6},{transform:'none'}],160); }
+      });
+      next.forEach(function(x){ if(stick[x.limb]&&!busy[x.limb]) move(x.limb,x.k); });
+    },
+    reset:function(rest){ clear(); move('R',rest.R); move('L',rest.L); }};
+}
 var GROWS=[['CR','Ataque','cr'],['RD','Condução','rd'],['HH','Chimbal','hh'],['CX','Caixa','sd'],['BU','Bumbo','bd']];
 function grvDetail(main,g){
   var n=g.hh.length,cols=[],cur=-1;
@@ -760,8 +862,16 @@ function grvDetail(main,g){
     }
   });
   function clear(){ if(cur>=0) cols[cur].forEach(function(e){e.classList.remove('cur')}); cur=-1; }
-  var tp=Transport({bpm:g.div===3?80:90,sounds:['kit'],voices:[['kit','Bateria']],onReset:clear,
-    makeRun:function(){ return {steps:n,div:g.div,
+  var hits=[]; for(var s0=0;s0<n;s0++) hits.push(grooveHits(g,s0));
+  var kit=Kit(GROWS.filter(function(r){return /[^-]/.test(g[r[2]])}).map(function(r){return r[0]}));
+  // Repouso: cada mão sobre a primeira peça que vai tocar.
+  function firstOf(limb){ var f=[].concat.apply([],hits).filter(function(x){return x.limb===limb})[0]; return f?f.k:'CX'; }
+  var rest={R:firstOf('R'),L:firstOf('L')}; kit.reset(rest);
+  var kitPlay=h('button',{class:'btn pri kit-play',onclick:function(){tp.toggle()}},'Tocar');
+  var tp=Transport({bpm:g.div===3?80:90,sounds:['kit'],voices:[['kit','Bateria']],
+    onReset:function(){ clear(); kit.reset(rest); kitPlay.textContent='Tocar'; },
+    onCount:function(c){ kitPlay.textContent='Prepare-se '+c; },
+    makeRun:function(){ kitPlay.textContent='Parar'; return {steps:n,div:g.div,
       trigger:function(s,when){
         if(g.cr[s]==='x') Eng.hit('CR',when,1);
         if(g.rd[s]==='x') Eng.hit('RD',when,.8);
@@ -769,12 +879,13 @@ function grvDetail(main,g){
         var b=g.sd[s]; if(b==='x') Eng.hit('CX',when,1); else if(b==='g') Eng.hit('CX',when,.3);
         if(g.bd[s]==='x') Eng.hit('BU',when,1);
       },
-      onStep:function(s){ clear(); cur=s; cols[s].forEach(function(e){e.classList.add('cur')}); }}; }});
+      onStep:function(s){ clear(); cur=s; cols[s].forEach(function(e){e.classList.add('cur')});
+        kit.step(hits[s],hits[(s+1)%n]); if(kitPlay.textContent!=='Parar') kitPlay.textContent='Parar'; }}; }});
   main.append(
     h('div',{class:'crumb'},h('button',{class:'back',onclick:function(){Gs.sel=null;viewGrv(main)}},'← Todos')),
     h('div',{style:'margin-top:16px'},h('div',{class:'label'},g.cat+' · 1 compasso em 4/4'),h('h2',null,g.name)),
-    h('div',{class:'panel'},h('div',{class:'gridwrap'},grid),
-      h('div',{class:'legend'},h('span',null,'Preenchido: toca'),h('span',null,'Ponto: nota fantasma (bem baixa)'),h('span',null,'Anel: chimbal aberto'),h('span',null,'Cada linha tem sua cor: ataque, condução, chimbal, caixa e bumbo'))),
+    h('div',{class:'panel'},h('div',{class:'kitbox'},kit.el,kitPlay),h('div',{class:'gridwrap'},grid),
+      h('div',{class:'legend'},h('span',null,'Baquetas: D direita, E esquerda. As mãos são uma sugestão para destros'),h('span',null,'Preenchido: toca'),h('span',null,'Ponto: nota fantasma (bem baixa)'),h('span',null,'Anel: chimbal aberto'),h('span',null,'Cada linha tem sua cor: ataque, condução, chimbal, caixa e bumbo'))),
     h('div',{class:'panel'},tp.el),
     h('div',{class:'row',style:'margin-top:16px'},
       h('button',{class:'btn pri',onclick:function(){ Eng.stop(); E=fromGroove(g); Es.curId=null; Vw('est'); }},'Editar no Estúdio'),

@@ -6,6 +6,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **MINOR**: recurso novo.
 - **PATCH**: correção.
 
+## [1.1.0] - 2026-12-23
+
+### Adicionado
+
+- Grooves: bateria animada de aparência realista, vista de cima, que mostra qual peça toca em cada passo e com qual mão ou pé.
+- Grooves: botão de tocar e parar junto da bateria.
+
+### Alterado
+
+- Grooves: o bumbo passa de vermelho a cinza na grade, para não se confundir com a caixa. No tema escuro, o ataque fica num roxo mais distinto.
+
 ## [1.0.1] - 2026-12-23
 
 ### Corrigido
@@ -22,5 +33,6 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Estúdio de viradas, com exercícios salvos no aparelho e compartilhamento por código `BL1:`.
 - Metrônomo, cronômetro, timer, aumento automático de BPM e escolha de sons.
 
+[1.1.0]: https://github.com/brunoez/baqueta-livre/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/brunoez/baqueta-livre/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/brunoez/baqueta-livre/releases/tag/v1.0.0

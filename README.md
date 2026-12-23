@@ -15,6 +15,7 @@ Pad de estudo gratuito para bateristas. Roda inteiro no navegador, sem login, se
 **Grooves**
 - Mais de 50 ritmos: rock, pop, funk, shuffle, samba, bossa, baião, xote, forró, reggae, eletrônico e metal.
 - Grade com cinco linhas coloridas: prato de ataque, prato de condução, chimbal, caixa e bumbo.
+- Bateria animada, vista de cima, que acende a peça tocada e mostra a mão (D/E) ou o pé. As mãos são uma sugestão para destros.
 - Botão para levar qualquer groove ao Estúdio e editar.
 
 **Estúdio de viradas**
