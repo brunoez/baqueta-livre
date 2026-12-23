@@ -53,6 +53,8 @@ Não há contas, cookies de rastreamento, análise de uso nem chamadas a servido
 ```
 index.html   # o app completo: HTML, CSS e JavaScript em um único arquivo
 README.md
+CHANGELOG.md # o que mudou em cada versão
+LICENSE
 ```
 
 Não há dependências nem etapa de build. A única chamada externa é às fontes do Google Fonts, e sem internet o app usa as fontes do aparelho. Todo o áudio é sintetizado no navegador com a Web Audio API, então não há arquivos de som.

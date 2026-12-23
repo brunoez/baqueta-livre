@@ -1,0 +1,26 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O projeto usa [SemVer](https://semver.org/lang/pt-BR/), tendo como contrato os exercícios salvos e os códigos `BL1:`:
+
+- **MAJOR**: exercícios salvos ou códigos antigos deixam de abrir.
+- **MINOR**: recurso novo.
+- **PATCH**: correção.
+
+## [1.0.1] - 2026-12-23
+
+### Corrigido
+
+- Estúdio: os avisos ao carregar ou importar um exercício e ao trocar a subdivisão não apareciam.
+- README: indica a licença do projeto (BSD 2-Clause).
+
+## [1.0.0] - 2026-10-24
+
+### Adicionado
+
+- Os 40 rudimentos, com sticking D/E, acentos, notas de graça e escolha da figura rítmica.
+- 58 grooves, que podem ser editados no Estúdio.
+- Estúdio de viradas, com exercícios salvos no aparelho e compartilhamento por código `BL1:`.
+- Metrônomo, cronômetro, timer, aumento automático de BPM e escolha de sons.
+
+[1.0.1]: https://github.com/brunoez/baqueta-livre/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/brunoez/baqueta-livre/releases/tag/v1.0.0
