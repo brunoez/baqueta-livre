@@ -830,10 +830,13 @@ function deser(o){
 }
 var E=clone(EX[0]);
 var Es={curId:null};
+// Fica fora de viewEst: quem recria a tela e depois chama say() precisa escrever no elemento que está visível.
+var estStatus=h('p',{class:'status','aria-live':'polite'});
 
 function viewEst(main){
   Eng.stop(); main.textContent='';
-  var cellEls={},handEls=[],cols=[],cur=-1,status=h('p',{class:'status','aria-live':'polite'});
+  var cellEls={},handEls=[],cols=[],cur=-1,status=estStatus;
+  status.textContent='';
   var gridBox=h('div',{class:'gridwrap'});
   var mineBox=h('div'), exBox=h('div');
   var nameIn=h('input',{type:'text',id:'est-name',maxlength:60,placeholder:'Ex.: Virada do refrão',value:E.name,'aria-label':'Nome do exercício'});
