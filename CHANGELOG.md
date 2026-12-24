@@ -6,6 +6,23 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **MINOR**: recurso novo.
 - **PATCH**: correção.
 
+## [1.3.0] - 2026-12-23
+
+### Adicionado
+
+- Nova aba Viradas: lista de viradas conhecidas com busca e filtro por dificuldade, bateria animada, grade com a mão de cada toque e metrônomo no compasso da música. Viradas que cabem no formato do Estúdio podem ser editadas lá.
+- Primeira virada: a da introdução de Smells Like Teen Spirit (Nirvana, Dave Grohl).
+- Kit de bateria Rock (gravada), com sons de uma bateria real, em Grooves, Viradas e Estúdio.
+
+### Alterado
+
+- Tons e surdo ganham cor própria na bateria do Estúdio.
+- O kit Rock (gravada) passa a ser o som inicial da bateria. Acústica e Eletrônica (808) continuam em "Escolher sons".
+
+### Corrigido
+
+- O aviso "Prepare-se" agora some quando a contagem termina.
+
 ## [1.2.0] - 2026-12-23
 
 ### Adicionado
@@ -39,6 +56,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Estúdio de viradas, com exercícios salvos no aparelho e compartilhamento por código `BL1:`.
 - Metrônomo, cronômetro, timer, aumento automático de BPM e escolha de sons.
 
+[1.3.0]: https://github.com/brunoez/baqueta-livre/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/brunoez/baqueta-livre/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/brunoez/baqueta-livre/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/brunoez/baqueta-livre/compare/v1.0.0...v1.0.1

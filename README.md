@@ -18,6 +18,11 @@ Pad de estudo gratuito para bateristas. Roda inteiro no navegador, sem login, se
 - Bateria animada, vista de cima, que acende a peça tocada e mostra a mão (D/E) ou o pé. As mãos são uma sugestão para destros.
 - Botão para levar qualquer groove ao Estúdio e editar.
 
+**Viradas**
+- Lista de viradas conhecidas, com busca por música, artista ou baterista e filtro por dificuldade.
+- Bateria animada e grade com a mão de cada toque, inclusive flams e as duas mãos juntas.
+- As viradas ficam na lista `VIR_SRC`, no início do script. Só aparecem as marcadas com `ok:true`, depois de conferidas com a gravação.
+
 **Estúdio de viradas**
 - Grade por peça (ataque, condução, tons, surdo, caixa, chimbal e bumbo) com linha de mão D/E.
 - Bateria animada que mostra a virada sendo tocada e acompanha a edição.
@@ -59,15 +64,17 @@ CHANGELOG.md # o que mudou em cada versão
 LICENSE
 ```
 
-Não há dependências nem etapa de build. A única chamada externa é às fontes do Google Fonts, e sem internet o app usa as fontes do aparelho. Todo o áudio é sintetizado no navegador com a Web Audio API, então não há arquivos de som.
+Não há dependências nem etapa de build. A única chamada externa é às fontes do Google Fonts, e sem internet o app usa as fontes do aparelho. O áudio toca pela Web Audio API: o kit Rock usa sons gravados, guardados dentro do próprio `index.html`, e os demais sons são sintetizados.
 
 ## Observações
 
 - Os padrões de sticking dos rudimentos são uma transcrição de referência da lista de 40 rudimentos. Se algum diferir da sua fonte (principalmente entre flams e drags), ajuste os dados no início do script, na lista `RUD_SRC`.
-- Os sons são sintetizados e não substituem gravações de bateria real.
+- O kit Rock tem uma gravação por peça, então notas rápidas repetidas soam iguais, e o Tom 2 é o Tom 1 tocado mais grave. Os demais sons são sintetizados.
 - No iPhone, a chave de silenciar pode deixar o áudio mudo.
 - Funciona em navegadores atuais com suporte a Web Audio (Chrome, Edge, Firefox e Safari).
 
 ## Licença
 
 Distribuído sob a licença BSD 2-Clause. Veja o arquivo [LICENSE](LICENSE).
+
+Os sons do kit Rock vêm do [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), de Versilian Studios e Karoryfer Samples, em domínio público (CC0 1.0), tratados para este app.
