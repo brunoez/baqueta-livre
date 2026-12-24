@@ -62,6 +62,10 @@ h2{margin:0;font:700 26px/1.1 var(--disp);letter-spacing:.07em;text-transform:up
 .pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600}
 .pill[aria-pressed="true"],.pill.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;min-height:42px;font-weight:600}
+.dif{display:inline-flex;align-items:flex-end;gap:3px;height:16px;color:var(--accent);vertical-align:middle}
+.dif i{width:6px;height:calc(4px + var(--n)*2.4px);border-radius:1px;background:currentColor;opacity:.25}
+.dif i.on{opacity:1}
+.pill .dif{color:inherit}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
 .btn.danger[data-armed]{background:var(--L);border-color:var(--L);color:var(--on-hand)}
@@ -71,6 +75,7 @@ h2{margin:0;font:700 26px/1.1 var(--disp);letter-spacing:.07em;text-transform:up
 .card{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-width:0}
 .card .n{flex:none;width:38px;font:700 30px/1 var(--disp);color:var(--accent);text-align:center}
 .card .t{min-width:0}
+.card .t+.dif{flex:none;margin-left:auto}
 .card .t b{display:block;font-weight:600;overflow-wrap:anywhere}
 .card .t span{display:block;color:var(--mute);font:500 12px/1.5 var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grp{margin:22px 0 0}
@@ -329,32 +334,32 @@ const GRV_SRC = [
 ];
 // Viradas conhecidas. Para incluir uma, acrescente um item; ok:true só depois de conferida com a gravação.
 // R/L = mão direita/esquerda: c caixa, g caixa fantasma, 1 e 2 tons, s surdo, h chimbal, o chimbal aberto, a ataque, r condução, - pausa.
-// K/F = pé do bumbo/do chimbal e flam: x ou - (F e flam podem ficar vazios). flam r/l = flam entre dois tambores: a mão que bate primeiro. div = passos por tempo (2, 3, 4, 6, 8 ou 12); nivel de 1 a 3.
+// K/F = pé do bumbo/do chimbal e flam: x ou - (F e flam podem ficar vazios). flam r/l = flam entre dois tambores: a mão que bate primeiro. div = passos por tempo (2, 3, 4, 6, 8 ou 12); nivel de 1 (mais fácil) a 5.
 // acento (opcional): x nos toques acentuados; os demais toques de mão saem leves. Sem o campo, tudo toca com a mesma força.
 // {id:'',musica:'',artista:'',baterista:'',ano:0,nivel:1,bpm:90,tempos:4,div:4,R:'',L:'',K:'',F:'',flam:'',dica:'',fonte:'',ok:false}
 var VIR_SRC = [
- {id:'admiravel-chip-novo',musica:'Admirável Chip Novo',artista:'Pitty',baterista:'Duda Machado',ano:2003,nivel:2,bpm:136,tempos:4,div:4,
+ {id:'admiravel-chip-novo',musica:'Admirável Chip Novo',artista:'Pitty',baterista:'Duda Machado',ano:2003,nivel:4,bpm:136,tempos:4,div:4,
   R:'----------------c---1---s---c---',L:'-----------------c---1---s------',K:'--------------xx--xx--xx--xx----',F:'',flam:'----------------------------x---',
   dica:'Espere o primeiro compasso e entre com os dois bumbos no "e" do tempo 4. Depois, duas notas nas mãos e duas no bumbo: caixa, tom e surdo, e um flam na caixa no tempo 4.',
   fonte:'Introdução. Duas partituras do Songsterr, aula de Thiago Coiote e covers de Amilton Garcia e Matheus Girardi: mesmas notas. Sequência e andamento medidos no clipe oficial. Conferida em 2026-12-24.',ok:true},
- {id:'eu-que-nao-amo-voce',musica:'Eu Que Não Amo Você',artista:'Engenheiros do Hawaii',baterista:'Adal Fonseca',ano:1999,nivel:2,bpm:148,tempos:4,div:3,
+ {id:'eu-que-nao-amo-voce',musica:'Eu Que Não Amo Você',artista:'Engenheiros do Hawaii',baterista:'Adal Fonseca',ano:1999,nivel:3,bpm:148,tempos:4,div:3,
   R:'c-s-s-a-----',L:'--1-1-c-----',K:'-x-x-x------',F:'',flam:'--r-r-------',
   dica:'Virada que traz a banda de volta depois do solo. Tercinas alternando mãos e bumbo: caixa e, duas vezes, um flam dividido entre surdo e tom, sempre com um bumbo depois. No flam, o surdo bate um instante antes do tom. Termina no tempo 3, com ataque e caixa juntos.',
   fonte:'Virada depois do solo. Tambores e mãos como Adal Fonseca toca no Vida de Batera, por cima da gravação de estúdio (3:09), que tem o mesmo ritmo. Na partitura do CD no Songsterr, compasso 117, os dois golpes são um no tom e outro no surdo, sem flam. Conferida em 2026-12-24.',ok:true},
- {id:'run-to-the-hills',musica:'Run to the Hills',artista:'Iron Maiden',baterista:'Clive Burr',ano:1982,nivel:2,bpm:118,tempos:4,div:4,
+ {id:'run-to-the-hills',musica:'Run to the Hills',artista:'Iron Maiden',baterista:'Clive Burr',ano:1982,nivel:3,bpm:118,tempos:4,div:4,
   R:'h-h-h-h-h-h-o-s-',L:'-h-h-h-h-h-h--2-',K:'x---x---x---x---',F:'',flam:'',acento:'x---x---x---x-x-',
   dica:'Semicolcheias no chimbal com o bumbo em todos os tempos. No tempo 4, abra o chimbal e caia com as duas mãos no tom e no surdo.',
   fonte:'Introdução, um compasso que se repete. Partituras da Bonedo, do PichuDrummer e da Drumscribe: mesmas notas. Acentos da Bonedo. Mãos alternadas como no vídeo do PichuDrummer. Conferida em 2026-12-24.',ok:true},
- {id:'wipe-out',musica:'Wipe Out',artista:'The Surfaris',baterista:'Ron Wilson',ano:1963,nivel:3,bpm:160,tempos:4,div:4,
+ {id:'wipe-out',musica:'Wipe Out',artista:'The Surfaris',baterista:'Ron Wilson',ano:1963,nivel:4,bpm:160,tempos:4,div:4,
   R:'1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-',L:'-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1',K:'x---x---x---x---x-----x-----x---',F:'',flam:'',
   acento:'x---x---x---x---x-----x-----x---',
   dica:'As mãos não param: são semicolcheias alternadas no mesmo tom. A melodia está nos acentos, todos na mão direita e junto com o bumbo. Comece devagar e mantenha bem baixos os toques sem acento.',
   fonte:'Frase da introdução, dois compassos. Amostra da partitura da OnlineDrummer (Pete Neville) e partitura da Drumeo: mesmas notas e mesmo bumbo. Acentos do compasso 2 como na Drumeo, junto com o bumbo; a OnlineDrummer marca mais dois. Mãos: sugestão nossa. Conferida em 2026-12-23.',ok:true},
- {id:'come-together',musica:'Come Together',artista:'The Beatles',baterista:'Ringo Starr',ano:1969,nivel:2,bpm:83,tempos:4,div:6,
+ {id:'come-together',musica:'Come Together',artista:'The Beatles',baterista:'Ringo Starr',ano:1969,nivel:3,bpm:83,tempos:4,div:6,
   R:'r--r---h-h---1-1-2-s-s--',L:'------h-h---1-1-1-1-1---',K:'x--x--------------------',F:'',flam:'',
   dica:'A mão esquerda lidera: ela começa o chimbal e os tons, com as mãos sempre alternadas. Ringo é canhoto e tocava em bateria montada para destro. Assim a direita chega ao tom 2 e ao surdo sem cruzar.',
   fonte:'Frase da introdução. Drumeo e Bonedo, iguais em notas e mãos. As partituras do Portal Daniel Batera, do TheDrumNinja e do vídeo de Jeremy Yanzi têm o mesmo ritmo e variam nos tambores. Conferida em 2026-12-23.',ok:true},
- {id:'honor-thy-father',musica:'Honor Thy Father',artista:'Dream Theater',baterista:'Mike Portnoy',ano:2003,nivel:3,bpm:152,tempos:8,div:6,
+ {id:'honor-thy-father',musica:'Honor Thy Father',artista:'Dream Theater',baterista:'Mike Portnoy',ano:2003,nivel:5,bpm:152,tempos:8,div:6,
   R:'c-c---s-s---c-c---1-1---c-c---c---2---c---2---c-',L:'-c-c---s-s---c-c---1-1---c-c---1---c---1---c----',K:'----xx----xx----xx----xx----xx--xx--xx--xx--xx--',F:'',flam:'',
   dica:'Bumbos com os dois pés alternados. Primeiro, cinco grupos de quatro mãos e dois pés; depois, duas mãos e dois pés. Na partitura, a segunda metade é um pouco mais lenta.',
   fonte:'Partitura do MuseScore (Lewis Touna, publicada por kmaze1) e aula em vídeo de Pedro Tinello. Quinto golpe do trecho 2+2: tom, como na partitura (na aula, surdo). Mãos nossas, a partir do vídeo. Conferida em 2026-12-23.',ok:true},
@@ -1245,7 +1250,12 @@ function viewEst(main){
 
 /* ---------- Viradas ---------- */
 var Vs={q:'',nivel:0,sel:null};
-var NIVEIS=['Todas','Fácil','Média','Difícil'];
+// Dificuldade de 1 a 5, em barras crescentes: mais barras cheias, mais difícil.
+function difMeter(nivel){
+  var e=h('span',{class:'dif',role:'img','aria-label':'Dificuldade '+nivel+' de 5'});
+  for(var i=1;i<=5;i++) e.append(h('i',{class:i<=nivel?'on':'',style:'--n:'+i}));
+  return e;
+}
 function plain(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
 function catalog(){ return VIR_SRC.filter(function(v){return v.ok}).sort(function(a,b){return a.musica.localeCompare(b.musica,'pt')}); }
 function viewVir(main){
@@ -1257,10 +1267,11 @@ function virList(main){
   var all=catalog(), box=h('div',{'aria-live':'polite'});
   var q=h('input',{type:'text',id:'vir-q',value:Vs.q,placeholder:'Música, artista ou baterista','aria-label':'Buscar virada',autocomplete:'off'});
   var chips=h('div',{class:'chips',role:'group','aria-label':'Filtrar por dificuldade'});
-  NIVEIS.forEach(function(n,i){ chips.append(h('button',{class:'pill',onclick:function(){ Vs.nivel=i; draw(); }},n)); });
+  var niveis=[0,1,2,3,4,5].filter(function(n){return !n||all.some(function(v){return v.nivel===n})});
+  niveis.forEach(function(n){ chips.append(h('button',{class:'pill',onclick:function(){ Vs.nivel=n; draw(); }},n?difMeter(n):'Todas')); });
   q.addEventListener('input',function(){ Vs.q=q.value; draw(); });
   function draw(){
-    [].forEach.call(chips.children,function(b,i){ b.setAttribute('aria-pressed',String(Vs.nivel===i)); });
+    [].forEach.call(chips.children,function(b,i){ b.setAttribute('aria-pressed',String(Vs.nivel===niveis[i])); });
     var words=plain(Vs.q).split(/\s+/), hit=all.filter(function(v){
       var s=plain(v.musica+' '+v.artista+' '+v.baterista);
       return (!Vs.nivel||v.nivel===Vs.nivel)&&words.every(function(w){return s.indexOf(w)>=0});
@@ -1272,14 +1283,14 @@ function virList(main){
     var list=h('div',{class:'list'});
     hit.forEach(function(v){
       list.append(h('button',{class:'card',onclick:function(){Vs.sel=v.id;viewVir(main);window.scrollTo(0,0)}},
-        h('div',{class:'t'},h('b',null,v.musica),h('span',null,v.artista+' · '+v.ano),h('span',null,v.baterista+' · '+NIVEIS[v.nivel]))));
+        h('div',{class:'t'},h('b',null,v.musica),h('span',null,v.artista+' · '+v.ano),h('span',null,v.baterista)),difMeter(v.nivel)));
     });
     box.append(list);
   }
   draw();
   main.append(h('h2',null,all.length+(all.length===1?' virada':' viradas')),
     h('p',{class:'sub'},'As viradas mais conhecidas, para ver, ouvir devagar e tocar junto.'),
-    h('div',{style:'margin-top:14px'},q),chips,box);
+    h('div',{style:'margin-top:14px'},q),h('div',{class:'label',style:'margin-top:14px'},'Dificuldade'),chips,box);
 }
 // Converte para o Estúdio; devolve null se algo se perder (flam, fantasma, compasso, mãos).
 function toStudio(v){
@@ -1313,7 +1324,7 @@ function virDetail(main,v){
   var all=catalog(), next=all[(all.map(function(x){return x.id}).indexOf(v.id)+1)%all.length], ed=toStudio(v);
   main.append(
     h('div',{class:'crumb'},h('button',{class:'back',onclick:function(){Vs.sel=null;viewVir(main)}},'← Todas')),
-    h('div',{style:'margin-top:16px'},h('div',{class:'label'},v.artista+' · '+v.ano+' · '+NIVEIS[v.nivel]),h('h2',null,v.musica),h('p',{class:'sub'},'Bateria: '+v.baterista)),
+    h('div',{style:'margin-top:16px'},h('div',{class:'label'},v.artista+' · '+v.ano),h('h2',null,v.musica),h('p',{class:'sub'},'Bateria: '+v.baterista),h('p',{class:'sub'},'Dificuldade: ',difMeter(v.nivel))),
     h('div',{class:'panel'},h('div',{class:'kitbox'},kp.el,kp.btn),wrap,
       h('div',{class:'legend'},h('span',null,'D: mão direita. E: mão esquerda'),
         has(function(x){return x.flam})&&h('span',null,'Letra pequena antes: nota de graça do flam'),

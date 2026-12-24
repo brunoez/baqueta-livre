@@ -6,6 +6,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **MINOR**: recurso novo.
 - **PATCH**: correção.
 
+## [1.12.0] - 2026-12-24
+
+### Alterado
+
+- A dificuldade das viradas agora vai de 1 a 5, mostrada em barras crescentes no lugar de Fácil, Média e Difícil.
+
 ## [1.11.0] - 2026-12-24
 
 ### Adicionado
@@ -110,6 +116,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Estúdio de viradas, com exercícios salvos no aparelho e compartilhamento por código `BL1:`.
 - Metrônomo, cronômetro, timer, aumento automático de BPM e escolha de sons.
 
+[1.12.0]: https://github.com/brunoez/baqueta-livre/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/brunoez/baqueta-livre/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/brunoez/baqueta-livre/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/brunoez/baqueta-livre/compare/v1.8.0...v1.9.0
