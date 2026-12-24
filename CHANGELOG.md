@@ -6,6 +6,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **MINOR**: recurso novo.
 - **PATCH**: correção.
 
+## [1.10.0] - 2026-12-24
+
+### Adicionado
+
+- Introdução de Admirável Chip Novo (Pitty, Duda Machado).
+
 ## [1.9.0] - 2026-12-24
 
 ### Adicionado
@@ -97,6 +103,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Estúdio de viradas, com exercícios salvos no aparelho e compartilhamento por código `BL1:`.
 - Metrônomo, cronômetro, timer, aumento automático de BPM e escolha de sons.
 
+[1.10.0]: https://github.com/brunoez/baqueta-livre/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/brunoez/baqueta-livre/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/brunoez/baqueta-livre/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/brunoez/baqueta-livre/compare/v1.6.0...v1.7.0
