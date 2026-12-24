@@ -334,7 +334,7 @@ const GRV_SRC = [
 ];
 // Viradas conhecidas. Para incluir uma, acrescente um item; ok:true só depois de conferida com a gravação.
 // R/L = mão direita/esquerda: c caixa, g caixa fantasma, 1 e 2 tons, s surdo, h chimbal, o chimbal aberto, a ataque, r condução, - pausa.
-// K/F = pé do bumbo/do chimbal e flam: x ou - (F e flam podem ficar vazios). flam r/l = flam entre dois tambores: a mão que bate primeiro. div = passos por tempo (2, 3, 4, 6, 8 ou 12); nivel de 1 (mais fácil) a 5.
+// K/F = pé do bumbo/do chimbal e flam: x ou - (F e flam podem ficar vazios). flam r/l = flam entre dois tambores: a mão que bate primeiro. div = passos por tempo (2, 3, 4, 6, 8, 9 ou 12); nivel de 1 (mais fácil) a 5.
 // acento (opcional): x nos toques acentuados; os demais toques de mão saem leves. Sem o campo, tudo toca com a mesma força.
 // {id:'',musica:'',artista:'',baterista:'',ano:0,nivel:1,bpm:90,tempos:4,div:4,R:'',L:'',K:'',F:'',flam:'',dica:'',fonte:'',ok:false}
 var VIR_SRC = [
@@ -346,6 +346,13 @@ var VIR_SRC = [
   R:'c-s-s-a-----',L:'--1-1-c-----',K:'-x-x-x------',F:'',flam:'--r-r-------',
   dica:'Virada que traz a banda de volta depois do solo. Tercinas alternando mãos e bumbo: caixa e, duas vezes, um flam dividido entre surdo e tom, sempre com um bumbo depois. No flam, o surdo bate um instante antes do tom. Termina no tempo 3, com ataque e caixa juntos.',
   fonte:'Virada depois do solo. Tambores e mãos como Adal Fonseca toca no Vida de Batera, por cima da gravação de estúdio (3:09), que tem o mesmo ritmo. Na partitura do CD no Songsterr, compasso 117, os dois golpes são um no tom e outro no surdo, sem flam. Conferida em 2026-12-24.',ok:true},
+ {id:'where-eagles-dare',musica:'Where Eagles Dare',artista:'Iron Maiden',baterista:'Nicko McBrain',ano:1983,nivel:4,bpm:153,tempos:4,div:9,
+  R:'c--c-s------1-----c--c-s------1-----c--c-s------1-----s--------c--------',
+  L:'----1----1-----1------1----1-----1------1----1-----1-----1--------------',
+  K:'------x-----------------x-----------------x-----------------x-----------',F:'',
+  flam:'x-----------------x-----------------x--------------------------x--------',
+  dica:'Compasso 12/8: cada tempo tem três colcheias. O mesmo ciclo se repete três vezes: flam na caixa, uma rajada de caixa, tom, surdo e bumbo, e três notas no tom. Fecha com surdo, tom, bumbo e flam. Estude primeiro só a rajada, bem devagar.',
+  fonte:'Introdução, dois compassos de 12/8. Notas e mãos da partitura na aula de Pedro Tinello; ritmo e altura dos tons medidos na gravação original. As partituras do Songsterr têm o mesmo ritmo e variam nos tambores. Conferida em 2026-12-24.',ok:true},
  {id:'run-to-the-hills',musica:'Run to the Hills',artista:'Iron Maiden',baterista:'Clive Burr',ano:1982,nivel:3,bpm:118,tempos:4,div:4,
   R:'h-h-h-h-h-h-o-s-',L:'-h-h-h-h-h-h--2-',K:'x---x---x---x---',F:'',flam:'',acento:'x---x---x---x-x-',
   dica:'Semicolcheias no chimbal com o bumbo em todos os tempos. No tempo 4, abra o chimbal e caia com as duas mãos no tom e no surdo.',
