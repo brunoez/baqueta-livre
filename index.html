@@ -6,7 +6,8 @@
 <meta name="description" content="Pad de estudo para bateristas: 40 rudimentos, mais de 50 grooves e estúdio de viradas. Sem login, sem servidor.">
 <title>Baqueta Livre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<!-- media="print" até chegar: assim o app abre mesmo se o servidor de fontes travar -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: app de pad de estudo em coluna única (até 860px) com barra de abas fixa embaixo.
    Visual de case de turnê: condensada em caixa alta para rótulos e BPM, superfícies planas com borda fina,
@@ -332,6 +333,10 @@ const GRV_SRC = [
 // acento (opcional): x nos toques acentuados; os demais toques de mão saem leves. Sem o campo, tudo toca com a mesma força.
 // {id:'',musica:'',artista:'',baterista:'',ano:0,nivel:1,bpm:90,tempos:4,div:4,R:'',L:'',K:'',F:'',flam:'',dica:'',fonte:'',ok:false}
 var VIR_SRC = [
+ {id:'run-to-the-hills',musica:'Run to the Hills',artista:'Iron Maiden',baterista:'Clive Burr',ano:1982,nivel:2,bpm:118,tempos:4,div:4,
+  R:'h-h-h-h-h-h-o-s-',L:'-h-h-h-h-h-h--2-',K:'x---x---x---x---',F:'',flam:'',acento:'x---x---x---x-x-',
+  dica:'Semicolcheias no chimbal com o bumbo em todos os tempos. No tempo 4, abra o chimbal e caia com as duas mãos no tom e no surdo.',
+  fonte:'Introdução, um compasso que se repete. Partituras da Bonedo, do PichuDrummer e da Drumscribe: mesmas notas. Acentos da Bonedo. Mãos alternadas como no vídeo do PichuDrummer. Conferida em 2026-12-24.',ok:true},
  {id:'wipe-out',musica:'Wipe Out',artista:'The Surfaris',baterista:'Ron Wilson',ano:1963,nivel:3,bpm:160,tempos:4,div:4,
   R:'1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-',L:'-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1',K:'x---x---x---x---x-----x-----x---',F:'',flam:'',
   acento:'x---x---x---x---x-----x-----x---',
