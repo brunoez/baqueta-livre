@@ -36,14 +36,15 @@ Pad de estudo gratuito para bateristas. Roda inteiro no navegador, sem login, se
 
 **Sons**
 - Som dos toques: pad de estudo, caixa, tom, bloco de madeira, cowbell ou aro.
-- Bateria acústica ou eletrônica (808).
+- Bateria Rock (gravada), acústica ou eletrônica (808).
 - Metrônomo: clique, madeira, cowbell, bipe suave ou chimbal.
+- Os sons escolhidos ficam salvos para a próxima visita.
 
 ## Privacidade e armazenamento
 
-Não há contas, cookies de rastreamento, análise de uso nem chamadas a servidores. Os exercícios salvos ficam no `localStorage` do navegador, ligados ao endereço do site. Isso significa:
+Não há contas, cookies de rastreamento, análise de uso nem chamadas a servidores. Os exercícios salvos e os sons escolhidos ficam no `localStorage` do navegador, ligados ao endereço do site. Isso significa:
 
-- Limpar os dados do navegador apaga os exercícios.
+- Limpar os dados do navegador apaga os exercícios e volta os sons ao padrão.
 - Trocar de aparelho ou de navegador começa do zero. Para levar um exercício, gere o código em *Compartilhar ou importar* e cole no outro aparelho.
 - Mudar o endereço do site também faz os exercícios salvos "sumirem" para quem já usava.
 - No iPhone, o Safari pode apagar dados de sites que ficam muitos dias sem uso, a menos que o site seja adicionado à tela inicial.

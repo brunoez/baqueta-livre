@@ -610,6 +610,13 @@ var SNDS={
   kit:[['rock','Rock (gravada)'],['ac','Acústica'],['808','Eletrônica (808)']]
 };
 var SNDLABEL={hand:'Som dos toques',met:'Som do metrônomo',kit:'Som da bateria'};
+// Sons escolhidos ficam para a próxima visita. Opção que não existe mais volta ao padrão.
+var SNDKEY='baqueta-livre:sons';
+function saveSounds(){ try{ localStorage.setItem(SNDKEY,JSON.stringify(Eng.S)); }catch(e){ /* sem armazenamento: vale só nesta visita */ } }
+(function(){
+  var saved; try{ saved=JSON.parse(localStorage.getItem(SNDKEY)); }catch(e){ /* sem armazenamento ou dado inválido: fica o padrão */ }
+  if(saved) Object.keys(SNDS).forEach(function(k){ if(SNDS[k].some(function(op){return op[0]===saved[k]})) Eng.S[k]=saved[k]; });
+})();
 function Transport(o){
   var id='tp'+(++tpN), bpm=o.bpm, playing=false, countIn=true;
   var started=false, clk=0, mode='sw', tMin=5, ramp={on:false,step:5,every:1,unit:60,max:160}, rampAt=60;
@@ -654,7 +661,7 @@ function Transport(o){
       SNDS[key].forEach(function(op){ sel.append(h('option',{value:op[0]},op[1])); });
       sel.value=Eng.S[key];
       sel.addEventListener('change',function(){
-        Eng.S[key]=sel.value;
+        Eng.S[key]=sel.value; saveSounds();
         if(key==='met') Eng.clickPreview(); else if(key==='hand') Eng.hit('padR',0,1); else { Eng.hit('CX',0,1); Eng.hit('BU',0,1); }
       });
       sg.append(h('label',{for:id+'-s'+i},SNDLABEL[key],sel));

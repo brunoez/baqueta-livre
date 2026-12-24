@@ -6,6 +6,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **MINOR**: recurso novo.
 - **PATCH**: correção.
 
+## [1.9.0] - 2026-12-24
+
+### Adicionado
+
+- O app lembra os sons escolhidos (toques, metrônomo e bateria) na próxima visita.
+
 ## [1.8.0] - 2026-12-24
 
 ### Adicionado
@@ -91,6 +97,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Estúdio de viradas, com exercícios salvos no aparelho e compartilhamento por código `BL1:`.
 - Metrônomo, cronômetro, timer, aumento automático de BPM e escolha de sons.
 
+[1.9.0]: https://github.com/brunoez/baqueta-livre/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/brunoez/baqueta-livre/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/brunoez/baqueta-livre/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/brunoez/baqueta-livre/compare/v1.5.0...v1.6.0
