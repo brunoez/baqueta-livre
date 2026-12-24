@@ -6,6 +6,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **MINOR**: recurso novo.
 - **PATCH**: correção.
 
+## [1.4.0] - 2026-12-23
+
+### Adicionado
+
+- Virada de In the Air Tonight (Phil Collins), adaptada para dois tons e surdo.
+
 ## [1.3.0] - 2026-12-23
 
 ### Adicionado
@@ -56,6 +62,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Estúdio de viradas, com exercícios salvos no aparelho e compartilhamento por código `BL1:`.
 - Metrônomo, cronômetro, timer, aumento automático de BPM e escolha de sons.
 
+[1.4.0]: https://github.com/brunoez/baqueta-livre/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/brunoez/baqueta-livre/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/brunoez/baqueta-livre/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/brunoez/baqueta-livre/compare/v1.0.1...v1.1.0
