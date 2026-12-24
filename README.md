@@ -20,7 +20,7 @@ Pad de estudo gratuito para bateristas. Roda inteiro no navegador, sem login, se
 
 **Viradas**
 - Lista de viradas conhecidas, com busca por música, artista ou baterista e filtro por dificuldade.
-- Bateria animada e grade com a mão de cada toque, inclusive flams e as duas mãos juntas.
+- Bateria animada e grade com a mão de cada toque, inclusive acentos, flams e as duas mãos juntas.
 - As viradas ficam na lista `VIR_SRC`, no início do script. Só aparecem as marcadas com `ok:true`, depois de conferidas com a gravação.
 
 **Estúdio de viradas**

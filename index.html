@@ -329,8 +329,14 @@ const GRV_SRC = [
 // Viradas conhecidas. Para incluir uma, acrescente um item; ok:true só depois de conferida com a gravação.
 // R/L = mão direita/esquerda: c caixa, g caixa fantasma, 1 e 2 tons, s surdo, h chimbal, o chimbal aberto, a ataque, r condução, - pausa.
 // K/F = pé do bumbo/do chimbal e flam: x ou - (F e flam podem ficar vazios). div = passos por tempo (2, 3, 4, 6, 8 ou 12); nivel de 1 a 3.
+// acento (opcional): x nos toques acentuados; os demais toques de mão saem leves. Sem o campo, tudo toca com a mesma força.
 // {id:'',musica:'',artista:'',baterista:'',ano:0,nivel:1,bpm:90,tempos:4,div:4,R:'',L:'',K:'',F:'',flam:'',dica:'',fonte:'',ok:false}
 var VIR_SRC = [
+ {id:'wipe-out',musica:'Wipe Out',artista:'The Surfaris',baterista:'Ron Wilson',ano:1963,nivel:3,bpm:160,tempos:4,div:4,
+  R:'1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-',L:'-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1',K:'x---x---x---x---x-----x-----x---',F:'',flam:'',
+  acento:'x---x---x---x---x-----x-----x---',
+  dica:'As mãos não param: são semicolcheias alternadas no mesmo tom. A melodia está nos acentos, todos na mão direita e junto com o bumbo. Comece devagar e mantenha bem baixos os toques sem acento.',
+  fonte:'Frase da introdução, dois compassos. Amostra da partitura da OnlineDrummer (Pete Neville) e partitura da Drumeo: mesmas notas e mesmo bumbo. Acentos do compasso 2 como na Drumeo, junto com o bumbo; a OnlineDrummer marca mais dois. Mãos: sugestão nossa. Conferida em 2026-12-23.',ok:true},
  {id:'come-together',musica:'Come Together',artista:'The Beatles',baterista:'Ringo Starr',ano:1969,nivel:2,bpm:83,tempos:4,div:6,
   R:'r--r---h-h---1-1-2-s-s--',L:'------h-h---1-1-1-1-1---',K:'x--x--------------------',F:'',flam:'',
   dica:'A mão esquerda lidera: ela começa o chimbal e os tons, com as mãos sempre alternadas. Ringo é canhoto e tocava em bateria montada para destro. Assim a direita chega ao tom 2 e ao surdo sem cruzar.',
@@ -349,10 +355,10 @@ var VIR_SRC = [
   fonte:'Virada da introdução (compasso 4). Partituras de TheDrumNinja e Drumscore, iguais nas notas; sequência confirmada em texto pela Bonedo. Mãos: sugestão nossa. Conferida em 2026-12-23.',ok:true}
 ];
 var FILL_KEY={c:'CX',g:'CX',1:'T1',2:'T2',s:'SU',h:'HH',o:'HH',a:'CR',r:'RD'};
-// Golpes de uma virada no passo (a partir de 0), no formato de grooveHits; flam = a outra mão faz a nota de graça.
+// Golpes de uma virada no passo (a partir de 0), no formato de grooveHits; flam = a outra mão faz a nota de graça; soft = toque sem acento.
 function fillHits(v,s){
   var out=[];
-  ['R','L'].forEach(function(m){ var c=v[m][s]; if(c!=='-') out.push({k:FILL_KEY[c],limb:m,ghost:c==='g',open:c==='o',flam:v.flam[s]==='x'}); });
+  ['R','L'].forEach(function(m){ var c=v[m][s]; if(c!=='-') out.push({k:FILL_KEY[c],limb:m,ghost:c==='g',open:c==='o',flam:v.flam[s]==='x',soft:!!v.acento&&v.acento[s]!=='x'}); });
   if(v.F[s]==='x') out.push({k:'HH',limb:'F',ghost:false,open:false,flam:false});
   if(v.K[s]==='x') out.push({k:'BU',limb:'K',ghost:false,open:false,flam:false});
   return out;
@@ -966,8 +972,8 @@ function roGrid(n,div,beats,rows){
   rows.forEach(function(r){
     grid.append(h('div',{class:'lab k k-'+r[0]},r[1]));
     for(var i=0;i<n;i++){
-      var ch=r[2][i].c, tx=r[2][i].t, cl='cell ro k-'+r[0]+(i%div===0&&i>0?' b':'')+(ch==='x'?' on':ch==='o'?' on o':ch==='g'?' g':'')+(tx?' lt':'');
-      var c=h('div',{class:cl,role:'img','aria-label':r[1]+' tempo '+(i+1)+': '+(ch==='-'?'vazio':ch==='g'?'fantasma':ch==='o'?'aberto':'toca')+(tx?' '+tx:'')},tx);
+      var ch=r[2][i].c, tx=r[2][i].t, cl='cell ro k-'+r[0]+(i%div===0&&i>0?' b':'')+(ch==='x'?' on':ch==='o'?' on o':ch==='g'||ch==='s'?' g':'')+(tx?' lt':'');
+      var c=h('div',{class:cl,role:'img','aria-label':r[1]+' tempo '+(i+1)+': '+(ch==='-'?'vazio':ch==='g'?'fantasma':ch==='s'?'toque leve':ch==='o'?'aberto':'toca')+(tx?' '+tx:'')},tx);
       cols[i].push(c); grid.append(c);
     }
   });
@@ -1258,7 +1264,7 @@ function virList(main){
 // Converte para o Estúdio; devolve null se algo se perder (flam, fantasma, compasso, mãos).
 function toStudio(v){
   var bars=v.R.length/(v.div*4); if(v.tempos!==4||!DIVNAME[v.div]||bars>4) return null;
-  var e=blank(v.div,bars), sig=function(x){return [x.k,x.limb,x.ghost,x.open,!!x.flam].join()}; e.name=v.musica; e.bpm=v.bpm;
+  var e=blank(v.div,bars), sig=function(x){return [x.k,x.limb,x.ghost,x.open,!!x.flam,!!x.soft].join()}; e.name=v.musica; e.bpm=v.bpm;
   for(var s=0;s<v.R.length;s++){
     var hits=fillHits(v,s), hands=hits.filter(function(x){return x.limb==='R'||x.limb==='L'});
     hits.forEach(function(x){e.cells[x.k][s]=1}); if(hands.length) e.hands[s]=hands[0].limb;
@@ -1272,7 +1278,7 @@ function virDetail(main,v){
   var rows=ROWS.filter(function(r){return has(function(x){return x.k===r[0]})}).map(function(r){
     return [r[0],r[1],hits.map(function(hs){
       var xs=hs.filter(function(x){return x.k===r[0]}); if(!xs.length) return {c:'-'};
-      return {c:xs[0].open?'o':xs[0].ghost?'g':'x',t:xs.map(function(x){ return D[x.limb]?(x.flam?D[x.limb==='R'?'L':'R'].toLowerCase():'')+D[x.limb]:''; }).join('')};
+      return {c:xs[0].open?'o':xs[0].ghost?'g':xs[0].soft?'s':'x',t:xs.map(function(x){ return D[x.limb]?(x.flam?D[x.limb==='R'?'L':'R'].toLowerCase():'')+D[x.limb]:''; }).join('')};
     })];
   });
   var grid=roGrid(n,v.div,v.tempos,rows), wrap=h('div',{class:'gridwrap'},grid.el);
@@ -1281,7 +1287,7 @@ function virDetail(main,v){
     makeRun:function(){ kp.start(); return {steps:n,div:v.div,beats:v.tempos,
       trigger:function(s,when){ hits[s].forEach(function(x){
         if(x.flam) Eng.hit(x.k,when-.034,.35);
-        Eng.hit(x.open?'HO':x.k,when,x.ghost?.3:x.limb==='L'?.8:1);
+        Eng.hit(x.open?'HO':x.k,when,x.ghost?.3:x.soft?.45:x.limb==='L'&&!v.acento?.8:1);
       }); },
       onStep:function(s){ follow(wrap,grid.mark(s)); kp.step(s); }}; }});
   var all=catalog(), next=all[(all.map(function(x){return x.id}).indexOf(v.id)+1)%all.length], ed=toStudio(v);
@@ -1291,6 +1297,7 @@ function virDetail(main,v){
     h('div',{class:'panel'},h('div',{class:'kitbox'},kp.el,kp.btn),wrap,
       h('div',{class:'legend'},h('span',null,'D: mão direita. E: mão esquerda'),
         has(function(x){return x.flam})&&h('span',null,'Letra pequena antes: nota de graça do flam'),
+        v.acento&&h('span',null,'Cheio: acento. Contorno: toque leve'),
         has(function(x){return x.ghost})&&h('span',null,'Só contorno: nota fantasma (bem baixa)'),
         has(function(x){return x.open})&&h('span',null,'Círculo: chimbal aberto'),
         h('span',null,bars+(bars>1?' compassos':' compasso')+' de '+v.tempos+' tempos')),
